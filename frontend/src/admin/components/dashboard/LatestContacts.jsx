@@ -1,79 +1,84 @@
 export default function LatestContacts({ contacts = [] }) {
-
     return (
+        <div className="bg-white rounded-2xl shadow p-6">
 
-        <div className="bg-white rounded-xl shadow p-6">
+            <div className="flex items-center justify-between mb-5">
 
-            <h2 className="text-xl font-bold mb-5">
+                <h2 className="text-xl font-bold text-gray-900">
+                    Latest Messages
+                </h2>
 
-                Latest Messages
+                <span className="text-sm text-gray-500">
+                    {contacts.length} message{contacts.length !== 1 ? "s" : ""}
+                </span>
 
-            </h2>
+            </div>
 
-            <table className="w-full">
+            {contacts.length === 0 ? (
+                <div className="py-10 text-center text-gray-500">
 
-                <thead>
+                    <div className="text-4xl mb-3">
+                        💬
+                    </div>
 
-                    <tr className="border-b">
+                    <p>
+                        No messages.
+                    </p>
 
-                        <th>Name</th>
+                </div>
+            ) : (
+                <div className="overflow-x-auto">
 
-                        <th>Email</th>
+                    <table className="w-full">
 
-                    </tr>
+                        <thead>
+                            <tr className="border-b text-sm text-gray-500">
 
-                </thead>
+                                <th className="text-left py-3">
+                                    Name
+                                </th>
 
-                <tbody>
+                                <th className="text-left py-3">
+                                    Email
+                                </th>
 
-                    {contacts.length === 0 ? (
-
-                        <tr>
-
-                            <td
-                                colSpan="2"
-                                className="text-center py-6 text-gray-500"
-                            >
-
-                                No messages.
-
-                            </td>
-
-                        </tr>
-
-                    ) : (
-
-                        contacts.map(contact => (
-
-                            <tr
-                                key={contact.id}
-                                className="border-b"
-                            >
-
-                                <td className="py-3">
-
-                                    {contact.name}
-
-                                </td>
-
-                                <td>
-
-                                    {contact.email}
-
-                                </td>
+                                <th className="text-left py-3">
+                                    Subject
+                                </th>
 
                             </tr>
+                        </thead>
 
-                        ))
+                        <tbody>
 
-                    )}
+                            {contacts.map((contact) => (
+                                <tr
+                                    key={contact.id}
+                                    className="border-b last:border-0 hover:bg-gray-50"
+                                >
 
-                </tbody>
+                                    <td className="py-4 font-medium">
+                                        {contact.name || "Unknown"}
+                                    </td>
 
-            </table>
+                                    <td className="py-4 text-gray-600">
+                                        {contact.email || "N/A"}
+                                    </td>
+
+                                    <td className="py-4 text-gray-600">
+                                        {contact.subject || "No subject"}
+                                    </td>
+
+                                </tr>
+                            ))}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            )}
 
         </div>
-
     );
-
 }

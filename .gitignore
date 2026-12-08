@@ -18,3 +18,33 @@ backend/dist/
 # OS files
 .DS_Store
 
+
+# Local backup copies
+*.backup
+/frontend/photo,
+/frontend/status,
+/frontend/frontend@0.0.0
+/frontend/-
+/frontend/[
+/frontend/content,
+/frontend/category_id
+/frontend/featured,
+/frontend/author,
+/frontend/updated_at,
+/frontend/vite
+/frontend/meta_title,
+/frontend/category_id,
+/frontend/Testimonial deleted successfully.
+/frontend/created_at,
+/frontend/status
+/frontend/photo
+/frontend/Blog deleted successfully.
+/frontend/meta_description,
+/backend/public/favicon.ico
+*.save
+*.bak
+
+# Timestamped pre-change backups
+*.before-*
+
+/frontend/\[

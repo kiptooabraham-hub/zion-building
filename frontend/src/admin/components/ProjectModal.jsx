@@ -1,62 +1,172 @@
-import ProjectForm from "./ProjectForm";
+import { useEffect, useState } from "react";
+import ImageUploader from "./projects/ImageUploader";
 
 export default function ProjectModal({
-
     open,
-
-    title,
-
     onClose,
-
     onSave,
-
-    initialData,
-
-    loading
-
+    project = null,
 }) {
+    const [form, setForm] = useState({
+        title: "",
+        client_name: "",
+        location: "",
+        short_description: "",
+        description: "",
+        status: "Upcoming",
+        featured: false,
+        cover_image: null,
+    });
+
+    useEffect(() => {
+        if (project) {
+            setForm({
+                ...project,
+                cover_image: null,
+            });
+        }
+    }, [project]);
+
+    function handleChange(e) {
+        const { name, value, type, checked, files } = e.target;
+
+        setForm((prev) => ({
+            ...prev,
+            [name]:
+                type === "checkbox"
+                    ? checked
+                    : type === "file"
+                    ? files[0]
+                    : value,
+        }));
+    }
+
+    function submit(e) {
+        e.preventDefault();
+        onSave(form);
+    }
 
     if (!open) return null;
 
     return (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
 
-        <div className="fixed inset-0 bg-black/40 flex justify-center items-center overflow-auto z-50">
+            <div className="bg-white rounded-xl w-full max-w-3xl p-8 overflow-y-auto max-h-[90vh]">
 
-            <div className="bg-white rounded-xl w-[900px] p-8">
+                <h2 className="text-2xl font-bold mb-6">
+                    {project ? "Edit Project" : "New Project"}
+                </h2>
 
-                <div className="flex justify-between items-center mb-6">
+                <form
+                    onSubmit={submit}
+                    className="space-y-5"
+                >
+                    <input
+                        name="title"
+                        placeholder="Project Title"
+                        value={form.title}
+                        onChange={handleChange}
+                        className="border p-3 rounded w-full"
+                    />
 
-                    <h2 className="text-2xl font-bold">
+                    <input
+                        name="client_name"
+                        placeholder="Client Name"
+                        value={form.client_name}
+                        onChange={handleChange}
+                        className="border p-3 rounded w-full"
+                    />
 
-                        {title}
+                    <input
+                        name="location"
+                        placeholder="Location"
+                        value={form.location}
+                        onChange={handleChange}
+                        className="border p-3 rounded w-full"
+                    />
 
-                    </h2>
+                    <textarea
+                        name="short_description"
+                        placeholder="Short Description"
+                        value={form.short_description}
+                        onChange={handleChange}
+                        rows={3}
+                        className="border p-3 rounded w-full"
+                    />
 
-                    <button
-                        onClick={onClose}
-                        className="text-2xl"
+                    <textarea
+                        name="description"
+                        placeholder="Full Description"
+                        value={form.description}
+                        onChange={handleChange}
+                        rows={6}
+                        className="border p-3 rounded w-full"
+                    />
+
+                    <select
+                        name="status"
+                        value={form.status}
+                        onChange={handleChange}
+                        className="border p-3 rounded w-full"
                     >
+                        <option>Upcoming</option>
+                        <option>Ongoing</option>
+                        <option>Completed</option>
+                    </select>
 
-                        ×
+                    <label className="flex items-center gap-3">
+                        <input
+                            type="checkbox"
+                            name="featured"
+                            checked={form.featured}
+                            onChange={handleChange}
+                        />
+                        Featured Project
+                    </label>
 
-                    </button>
+                    <ImageUploader
 
-                </div>
+    value={form.cover_image}
 
-                <ProjectForm
+    existingImage={project?.cover_image}
 
-                    initialData={initialData}
+    onChange={(file)=>{
 
-                    onSubmit={onSave}
+        setForm({
 
-                    loading={loading}
+            ...form,
 
-                />
+            cover_image:file
+
+        });
+
+    }}
+
+/>
+
+                    <div className="flex justify-end gap-4 pt-4">
+
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="px-5 py-2 border rounded"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            className="bg-blue-600 text-white px-6 py-2 rounded"
+                        >
+                            Save Project
+                        </button>
+
+                    </div>
+
+                </form>
 
             </div>
 
         </div>
-
     );
-
 }

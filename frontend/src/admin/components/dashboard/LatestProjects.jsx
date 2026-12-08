@@ -1,85 +1,80 @@
 export default function LatestProjects({ projects = [] }) {
-
     return (
+        <div className="bg-white rounded-2xl shadow p-6">
 
-        <div className="bg-white rounded-xl shadow p-6">
+            <div className="flex items-center justify-between mb-5">
 
-            <h2 className="text-xl font-bold mb-5">
+                <h2 className="text-xl font-bold text-gray-900">
+                    Latest Projects
+                </h2>
 
-                Latest Projects
+                <span className="text-sm text-gray-500">
+                    {projects.length} project{projects.length !== 1 ? "s" : ""}
+                </span>
 
-            </h2>
+            </div>
 
-            <table className="w-full">
+            {projects.length === 0 ? (
+                <div className="py-10 text-center text-gray-500">
+                    <div className="text-4xl mb-3">
+                        🏗️
+                    </div>
 
-                <thead>
+                    <p>
+                        No projects found.
+                    </p>
+                </div>
+            ) : (
+                <div className="overflow-x-auto">
 
-                    <tr className="border-b">
+                    <table className="w-full">
 
-                        <th className="text-left py-3">Project</th>
+                        <thead>
+                            <tr className="border-b text-sm text-gray-500">
 
-                        <th>Status</th>
+                                <th className="text-left py-3">
+                                    Project
+                                </th>
 
-                        <th>Location</th>
+                                <th className="text-left py-3">
+                                    Status
+                                </th>
 
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {projects.length === 0 ? (
-
-                        <tr>
-
-                            <td
-                                colSpan="3"
-                                className="text-center py-6 text-gray-500"
-                            >
-                                No projects found.
-                            </td>
-
-                        </tr>
-
-                    ) : (
-
-                        projects.map(project => (
-
-                            <tr
-                                key={project.id}
-                                className="border-b hover:bg-gray-50"
-                            >
-
-                                <td className="py-4">
-
-                                    {project.title}
-
-                                </td>
-
-                                <td>
-
-                                    {project.status}
-
-                                </td>
-
-                                <td>
-
-                                    {project.location}
-
-                                </td>
+                                <th className="text-left py-3">
+                                    Location
+                                </th>
 
                             </tr>
+                        </thead>
 
-                        ))
+                        <tbody>
+                            {projects.map((project) => (
+                                <tr
+                                    key={project.id}
+                                    className="border-b last:border-0 hover:bg-gray-50"
+                                >
 
-                    )}
+                                    <td className="py-4 font-medium text-gray-900">
+                                        {project.title || "Untitled Project"}
+                                    </td>
 
-                </tbody>
+                                    <td className="py-4">
+                                        {project.status || "N/A"}
+                                    </td>
 
-            </table>
+                                    <td className="py-4 text-gray-600">
+                                        {project.location || "N/A"}
+                                    </td>
+
+                                </tr>
+                            ))}
+                        </tbody>
+
+                    </table>
+
+                </div>
+            )}
 
         </div>
-
     );
-
 }

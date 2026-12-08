@@ -60,10 +60,10 @@ export default function ProjectTable({
 
                             <td className="p-4">
 
-                                {project.cover_image ? (
+                                {project.cover_image_url ? (
 
                                     <img
-                                        src={`http://127.0.0.1:8000/storage/${project.cover_image}`}
+                                        src={project.cover_image_url}
                                         className="w-16 h-16 rounded object-cover"
                                         alt={project.title}
                                     />
